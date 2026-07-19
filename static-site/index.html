@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maxelevate Electromechanical Engineering PLC | Elevator &amp; Lift Solutions in Ethiopia</title>
+<meta name="description" content="Maxelevate Electromechanical Engineering PLC — specialized vertical transportation solutions in Ethiopia: passenger, panoramic, home, hospital and car lifts. Design, installation, maintenance and modernization backed by ISO-certified manufacturing partners." />
+<meta name="keywords" content="Maxelevate, elevator Ethiopia, lift installation Addis Ababa, passenger elevator, panoramic elevator, home lift, hospital elevator, car lift, electromechanical engineering Ethiopia, ISO 9001 elevator, CE marking elevator" />
+<link rel="icon" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
+
+<!-- Tailwind Play CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand:        'rgb(30 77 139)',    /* royal blue */
+          'brand-light':'rgb(56 110 175)',
+          'brand-dark': 'rgb(22 56 102)',
+          'brand-navy': 'rgb(12 26 56)',
+          gold:         'rgb(245 179 1)',
+          'gold-dark':  'rgb(214 150 1)',
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --brand: rgb(30 77 139);
+    --brand-dark: rgb(22 56 102);
+    --brand-navy: rgb(12 26 56);
+    --gold: rgb(245 179 1);
+    --gold-dark: rgb(214 150 1);
+  }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  ::selection{ background:var(--gold); color:var(--brand-navy); }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background:var(--brand); border-radius:9999px; }
+
+  .text-gradient-gold{
+    background:linear-gradient(120deg, var(--gold) 0%, var(--gold-dark) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .text-gradient-blue{
+    background:linear-gradient(120deg, rgb(56 110 175) 0%, var(--brand) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* Blueprint grid backgrounds */
+  .bg-blueprint{
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .bg-blueprint-blue{
+    background-image:
+      linear-gradient(rgba(30,77,139,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,77,139,.06) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+
+  /* Shine sweep */
+  .shine{ position:relative; overflow:hidden; }
+  .shine::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    transform:translateX(-120%); transition:transform .9s ease;
+  }
+  .shine:hover::after{ transform:translateX(120%); }
+
+  /* Scroll reveal */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.reveal-in{ opacity:1; transform:none; }
+  .reveal-scale{ opacity:0; transform:scale(.94); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+  .reveal-scale.reveal-in{ opacity:1; transform:none; }
+
+  /* Keyframes */
+  @keyframes float-slow{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  @keyframes pulse-ring{ 0%{box-shadow:0 0 0 0 rgba(245,179,1,.45)} 70%{box-shadow:0 0 0 14px rgba(245,179,1,0)} 100%{box-shadow:0 0 0 0 rgba(245,179,1,0)} }
+  @keyframes cable-flow{ 0%{background-position:0 0} 100%{background-position:0 -40px} }
+  @keyframes marquee{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  @keyframes blink-soft{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  @keyframes spin-slow{ to{transform:rotate(360deg)} }
+  @keyframes ping-soft{ 75%,100%{ transform:scale(2); opacity:0; } }
+  @keyframes bounce-soft{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  .animate-float-slow{ animation:float-slow 6s ease-in-out infinite; }
+  .animate-pulse-ring{ animation:pulse-ring 2.4s ease-out infinite; }
+  .animate-marquee{ animation:marquee 30s linear infinite; }
+  .animate-blink-soft{ animation:blink-soft 1.6s ease-in-out infinite; }
+  .animate-spin-slow{ animation:spin-slow 24s linear infinite; }
+  .animate-ping-soft{ animation:ping-soft 1.5s cubic-bezier(0,0,.2,1) infinite; }
+  .animate-bounce-soft{ animation:bounce-soft 1.6s ease-in-out infinite; }
+
+  /* Form inputs */
+  .form-input{
+    width:100%; border-radius:.625rem; border:1px solid rgb(229 231 235);
+    background:rgb(247 248 250); padding:.625rem .875rem; font-size:.9rem;
+    color:rgb(34 42 64); outline:none; transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .form-input::placeholder{ color:rgb(150 155 165); }
+  .form-input:focus{ border-color:var(--brand); background:#fff; box-shadow:0 0 0 3px rgba(30,77,139,.18); }
+
+  /* Header nav active underline */
+  #nav-active-underline{ position:absolute; height:2px; border-radius:9999px; transition:all .3s cubic-bezier(.16,1,.3,1); }
+
+  /* Elevator cable */
+  .elev-cable{
+    background-image:repeating-linear-gradient(to bottom, rgba(30,77,139,.5) 0 6px, transparent 6px 12px);
+    background-size:100% 24px; animation:cable-flow .8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress" class="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-brand via-brand-light to-gold" style="transform:scaleX(0)"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <!-- Top contact strip -->
+  <div id="top-strip" class="hidden md:block border-b border-white/10 transition-all duration-300 max-h-12 opacity-100 overflow-hidden">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs text-white/80 xl:px-8">
+      <div class="flex items-center gap-5">
+        <a href="tel:+251920772824" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="phone" class="h-3.5 w-3.5 text-gold"></i>+251 920 772 824</a>
+        <span class="h-3 w-px bg-white/20"></span>
+        <a href="tel:+251988430001" class="flex items-center gap-2 transition hover:text-gold"><i data-lucide="phone" class="h-3.5 w-3.5 text-gold"></i>+251 988 430 001</a>
+        <span class="h-3 w-px bg-white/20"></span>
+        <a href="mailto:maxelevate7@gmail.com" class="transition hover:text-gold">maxelevate7@gmail.com</a>
+      </div>
+      <span class="text-white/60">Bole Biras, Addis Ababa, Ethiopia</span>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 xl:px-8">
+    <a href="#hero" class="group flex items-center gap-3">
+      <div id="logo-box" class="relative h-12 w-12 overflow-hidden rounded-xl ring-1 transition-all duration-300 bg-white/10 ring-white/20 backdrop-blur">
+        <img src="logo.png" alt="Maxelevate Electromechanical Engineering PLC logo" class="h-full w-full object-contain p-1.5" />
+      </div>
+      <div class="flex flex-col leading-none">
+        <span id="brand-name" class="text-base font-extrabold tracking-tight transition-colors sm:text-lg text-white">MAX<span class="text-gold-dark">ELEVATE</span></span>
+        <span id="brand-sub" class="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors text-white/65">Electromechanical Engineering</span>
+      </div>
+    </a>
+
+    <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
+      <a href="#about" data-nav="about" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">About</a>
+      <a href="#products" data-nav="products" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Products</a>
+      <a href="#services" data-nav="services" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Services</a>
+      <a href="#projects" data-nav="projects" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Projects</a>
+      <a href="#team" data-nav="team" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Team</a>
+      <a href="#credentials" data-nav="credentials" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Credentials</a>
+      <a href="#contact" data-nav="contact" class="nav-link relative rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">Contact</a>
+      <span id="nav-active-underline" class="bg-gold"></span>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#contact" id="quote-btn" class="shine hidden sm:inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 bg-gold text-brand-navy hover:bg-gold-dark">Get a Quote <i data-lucide="chevron-right" class="h-4 w-4"></i></a>
+      <button id="menu-toggle" aria-label="Toggle menu" class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition lg:hidden bg-white/10 text-white backdrop-blur">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="overflow-hidden bg-white border-t border-slate-200 lg:hidden" style="max-height:0;transition:max-height .35s ease">
+    <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
+      <a href="#about" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">About <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#products" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Products <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#services" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Services <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#projects" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Projects <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#team" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Team <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#credentials" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Credentials <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#contact" class="mob-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">Contact <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i></a>
+      <a href="#contact" class="mob-link mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand px-5 py-3 text-base font-semibold text-white">Get a Quote <i data-lucide="chevron-right" class="h-4 w-4"></i></a>
+      <div class="mt-3 flex flex-col gap-1 border-t border-slate-200 pt-3 text-sm text-slate-500">
+        <a href="tel:+251920772824" class="flex items-center gap-2 px-4 py-1.5"><i data-lucide="phone" class="h-4 w-4 text-gold-dark"></i>+251 920 772 824</a>
+        <a href="tel:+251988430001" class="flex items-center gap-2 px-4 py-1.5"><i data-lucide="phone" class="h-4 w-4 text-gold-dark"></i>+251 988 430 001</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ SIGNATURE: ELEVATOR SCROLL ============ -->
+<div id="elevator" aria-hidden="true" class="pointer-events-none fixed right-5 top-24 bottom-20 z-40 hidden flex-col items-center gap-3 xl:flex">
+  <!-- direction + floor badge -->
+  <div class="pointer-events-auto flex flex-col items-center gap-1">
+    <div id="elev-dir" class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-navy text-gold transition-transform duration-300">
+      <i data-lucide="chevron-down" class="h-4 w-4"></i>
+    </div>
+    <div class="flex flex-col items-center rounded-xl border border-brand/15 bg-white/90 px-2 py-1.5 shadow-lg backdrop-blur">
+      <span class="font-mono text-[9px] uppercase tracking-widest text-slate-400">Floor</span>
+      <span id="elev-floor" class="font-mono text-sm font-bold leading-none text-brand">G</span>
+    </div>
+  </div>
+
+  <!-- shaft + car -->
+  <div id="shaft" class="pointer-events-auto relative w-12 flex-1 rounded-2xl border border-brand/15 bg-gradient-to-b from-white/70 via-white/40 to-white/70 shadow-[inset_0_0_24px_rgba(30,77,139,0.08)] backdrop-blur" style="min-height:360px">
+    <div class="absolute inset-y-3 left-[10px] w-[2px] rounded-full bg-gradient-to-b from-brand/30 via-brand/15 to-brand/30"></div>
+    <div class="absolute inset-y-3 right-[10px] w-[2px] rounded-full bg-gradient-to-b from-brand/30 via-brand/15 to-brand/30"></div>
+
+    <!-- floor markers (injected by JS) -->
+    <div id="floor-markers"></div>
+
+    <!-- cable -->
+    <div id="elev-cable-wrap" class="absolute left-1/2 top-0 z-0 w-[2px] -translate-x-1/2 origin-top" style="opacity:.25">
+      <div id="elev-cable" class="elev-cable h-full w-full bg-gradient-to-b from-brand/50 to-brand/20"></div>
+    </div>
+
+    <!-- elevator car -->
+    <div id="elev-car" class="absolute left-1/2 z-10 w-9 -translate-x-1/2" style="height:66px;top:0">
+      <div class="relative h-full w-full">
+        <div class="absolute -top-1 left-1/2 h-1.5 w-1 -translate-x-1/2 rounded-full bg-brand/60"></div>
+        <div class="relative flex h-full w-full flex-col overflow-hidden rounded-md border border-brand/40 bg-gradient-to-b from-brand to-brand-dark shadow-lg">
+          <div class="flex items-center justify-between bg-brand-navy/40 px-1 py-0.5">
+            <span class="h-1 w-1 rounded-full bg-gold"></span>
+            <span id="elev-led" class="h-1 w-1 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="relative flex-1 bg-gradient-to-b from-white/85 to-white/60">
+            <div class="absolute inset-1 rounded-sm border border-brand/20 bg-white/40">
+              <div class="flex h-full flex-col items-center justify-center gap-0.5">
+                <div class="flex h-3/4 w-full items-stretch gap-px px-0.5">
+                  <div class="flex-1 rounded-sm bg-gradient-to-b from-brand/15 to-brand/5"></div>
+                  <div class="flex-1 rounded-sm bg-gradient-to-b from-brand/15 to-brand/5"></div>
+                </div>
+                <span id="elev-label" class="font-mono text-[7px] font-bold tracking-tight text-brand" style="opacity:.8">MAX</span>
+              </div>
+            </div>
+          </div>
+          <div class="h-1 w-full bg-gold"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pointer-events-none h-1.5 w-14 rounded-full bg-gradient-to-r from-transparent via-brand/30 to-transparent"></div>
+</div>
+
+<main class="flex-1">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative flex min-h-[100svh] items-center overflow-hidden bg-brand-navy">
+  <div id="hero-bg" class="absolute inset-0 z-0">
+    <img src="images/hero.png" alt="Modern high-rise building with a glass panoramic elevator at dusk" class="h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-brand-navy/60"></div>
+  </div>
+  <div class="bg-blueprint absolute inset-0 z-0 opacity-60"></div>
+
+  <div class="animate-float-slow absolute right-[12%] top-[22%] z-0 h-24 w-24 rounded-3xl border border-gold/30 bg-gold/5 backdrop-blur-sm xl:right-[16%]"></div>
+  <div class="animate-float-slow absolute right-[8%] bottom-[18%] z-0 h-16 w-16 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm xl:right-[12%]" style="animation-delay:1s"></div>
+
+  <div id="hero-content" class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-32 pb-24 xl:px-8">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 backdrop-blur">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-gold"></span>
+        </span>
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Ethiopia &amp; East Africa</span>
+      </div>
+
+      <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-7xl">
+        Engineering Vertical<br />
+        Transportation to <span class="text-gradient-gold">New Heights</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+        Maxelevate Electromechanical Engineering PLC delivers premium elevator &amp; lift solutions — design, installation, maintenance and modernization, backed by ISO-certified manufacturing partners and a 100% degree-holding engineering team.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#products" class="shine inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-brand-navy transition-all hover:bg-gold-dark hover:shadow-xl hover:shadow-gold/30">Explore Our Elevators <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <a href="tel:+251920772824" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-all hover:border-white/50 hover:bg-white/10"><i data-lucide="phone" class="h-4 w-4 text-gold"></i> Talk to an Engineer</a>
+      </div>
+
+      <div class="mt-14 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:grid-cols-4">
+        <div class="bg-brand-navy/40 px-4 py-5 backdrop-blur"><div class="text-2xl font-extrabold text-white sm:text-3xl">5.5+</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Years of specialization</div></div>
+        <div class="bg-brand-navy/40 px-4 py-5 backdrop-blur"><div class="text-2xl font-extrabold text-white sm:text-3xl">8+</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Landmark projects delivered</div></div>
+        <div class="bg-brand-navy/40 px-4 py-5 backdrop-blur"><div class="text-2xl font-extrabold text-white sm:text-3xl">5</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Distributed maintenance teams</div></div>
+        <div class="bg-brand-navy/40 px-4 py-5 backdrop-blur"><div class="text-2xl font-extrabold text-white sm:text-3xl">100%</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Degree-holding engineers</div></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/60 transition hover:text-gold">
+    <span class="text-[10px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
+    <span class="animate-bounce-soft flex h-9 w-9 items-center justify-center rounded-full border border-white/25 backdrop-blur"><i data-lucide="chevron-down" class="h-4 w-4"></i></span>
+  </a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="relative overflow-hidden bg-white py-24 md:py-32">
+  <div class="bg-blueprint-blue absolute inset-0 opacity-50"></div>
+  <div class="absolute -left-32 top-20 h-72 w-72 rounded-full bg-brand/5 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <!-- Intro -->
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>About Maxelevate</span>
+          <h2 class="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-4xl md:text-5xl">A specialized firm built on <span class="text-brand">precision engineering</span></h2>
+        </div>
+        <div class="reveal mt-6 space-y-4 text-base leading-relaxed text-slate-500">
+          <p>Maxelevate Electromechanical Engineering PLC is a specialized firm dedicated to high-quality vertical transportation and mechanical solutions. Built on 5.5+ years of specialization in lift installation, we expanded last year to deliver end-to-end international import and installation services across Ethiopia.</p>
+          <p>Through a strategic network of manufacturing partnerships, we bring world-class elevator technology home — combining international engineering pedigree with deep local execution capability.</p>
+        </div>
+        <div class="reveal mt-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Strategic Manufacturing Partners</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="rounded-full border border-brand/15 bg-brand/5 px-4 py-1.5 text-sm font-medium text-brand-dark">Fuji Eminente</span>
+            <span class="rounded-full border border-brand/15 bg-brand/5 px-4 py-1.5 text-sm font-medium text-brand-dark">Formate Electromechanical</span>
+            <span class="rounded-full border border-brand/15 bg-brand/5 px-4 py-1.5 text-sm font-medium text-brand-dark">MU Trade Industrial Corporation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-scale relative">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-brand/15">
+          <img src="images/about.png" alt="Maxelevate engineering team inspecting elevator motor room and control systems" class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-brand-navy/40 via-transparent to-transparent"></div>
+        </div>
+        <div class="reveal absolute -bottom-6 -left-6 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:block">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="award" class="h-6 w-6"></i></div>
+            <div><div class="text-2xl font-extrabold text-brand">5.5+</div><div class="text-xs font-medium text-slate-500">Years of specialization</div></div>
+          </div>
+        </div>
+        <div class="absolute -right-4 -top-4 h-20 w-20 rounded-2xl border-2 border-gold/40 bg-white/60 backdrop-blur"></div>
+      </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="mt-24 grid gap-6 md:grid-cols-2">
+      <div class="reveal group relative h-full overflow-hidden rounded-3xl bg-brand-navy p-8 text-white md:p-10">
+        <div class="bg-blueprint absolute inset-0 opacity-40"></div>
+        <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold/10 blur-2xl transition group-hover:bg-gold/20"></div>
+        <div class="relative">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/15 text-gold"><i data-lucide="eye" class="h-7 w-7"></i></div>
+          <h3 class="mt-6 text-2xl font-bold">Our Vision</h3>
+          <p class="mt-3 text-base leading-relaxed text-white/75">To become a leading electro-mechanical solutions provider in Ethiopia and East Africa, delivering advanced, sustainable, and innovative engineering systems.</p>
+        </div>
+      </div>
+      <div class="reveal group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-8 md:p-10">
+        <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/5 blur-2xl transition group-hover:bg-brand/10"></div>
+        <div class="relative">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand"><i data-lucide="target" class="h-7 w-7"></i></div>
+          <h3 class="mt-6 text-2xl font-bold text-slate-900">Our Mission</h3>
+          <p class="mt-3 text-base leading-relaxed text-slate-500">To provide reliable, safe, and efficient electro-mechanical solutions through expert engineering, high-quality installation, continuous service, and future-focused technologies.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core values -->
+    <div class="mt-24">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Core Values<span class="h-px w-6 bg-gold/70"></span></span>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">The six pillars that drive every project</h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-500 sm:text-lg">Principles that anchor our engineering, our partnerships and our contribution to Ethiopia's growth.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- values injected by JS -->
+        <div id="values-grid" class="contents"></div>
+      </div>
+    </div>
+
+    <!-- Engineering strength -->
+    <div class="mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-8 md:p-12">
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Engineering Strength</span>
+          <h3 class="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl">A workforce trained to international standards</h3>
+          <div class="mt-6 space-y-5">
+            <div class="reveal flex gap-4">
+              <div class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand"><i data-lucide="graduation-cap" class="h-5 w-5"></i></div>
+              <div><h4 class="font-semibold text-slate-900">Expert Training</h4><p class="mt-1 text-sm leading-relaxed text-slate-500">Our site engineers were trained directly by Chinese engineers in advanced methodologies, modern lift technology, and international installation standards.</p></div>
+            </div>
+            <div class="reveal flex gap-4">
+              <div class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand"><i data-lucide="cog" class="h-5 w-5"></i></div>
+              <div><h4 class="font-semibold text-slate-900">Proven Track Record</h4><p class="mt-1 text-sm leading-relaxed text-slate-500">Every site engineer possesses a minimum of 3 years of hands-on experience as a certified lift technician.</p></div>
+            </div>
+            <div class="reveal flex gap-4">
+              <div class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand"><i data-lucide="award" class="h-5 w-5"></i></div>
+              <div><h4 class="font-semibold text-slate-900">100% Degree-Holding Department</h4><p class="mt-1 text-sm leading-relaxed text-slate-500">A fully qualified engineering department spanning three disciplines that ensure every system we touch is safe, efficient and future-ready.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-scale rounded-2xl border border-brand/10 bg-white p-7 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="graduation-cap" class="h-6 w-6"></i></div>
+            <h4 class="text-lg font-bold text-slate-900">100% Degree-Holding Engineering Department</h4>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">A fully qualified engineering department spanning three disciplines that ensure every system we touch is safe, efficient and future-ready.</p>
+          <div class="mt-6 space-y-4">
+            <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/40 p-4 transition hover:border-brand/30 hover:bg-brand/5">
+              <span class="font-mono text-sm font-bold text-gold-dark">01</span>
+              <div><div class="font-semibold text-slate-900">Mechanical Engineering</div><div class="mt-0.5 text-sm text-slate-500">Structural integrity, weight distribution and physical components.</div></div>
+            </div>
+            <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/40 p-4 transition hover:border-brand/30 hover:bg-brand/5">
+              <span class="font-mono text-sm font-bold text-gold-dark">02</span>
+              <div><div class="font-semibold text-slate-900">Electrical Engineering</div><div class="mt-0.5 text-sm text-slate-500">Reliable power systems, circuitry and energy-efficient motor controls.</div></div>
+            </div>
+            <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/40 p-4 transition hover:border-brand/30 hover:bg-brand/5">
+              <span class="font-mono text-sm font-bold text-gold-dark">03</span>
+              <div><div class="font-semibold text-slate-900">Computer Engineering</div><div class="mt-0.5 text-sm text-slate-500">Sophisticated software, automation protocols and digital safety interfaces.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="relative overflow-hidden bg-brand-navy py-24 text-white md:py-32">
+  <div class="bg-blueprint absolute inset-0 opacity-50"></div>
+  <div class="absolute -right-40 top-10 h-96 w-96 rounded-full bg-brand/20 blur-3xl"></div>
+  <div class="absolute -left-40 bottom-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Our Products<span class="h-px w-6 bg-gold/70"></span></span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Vertical transportation for <span class="text-gradient-gold">every building</span></h2>
+      <p class="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">From passenger towers to hospital wings and car parks — engineered, supplied and installed to international safety standards.</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-10">
+      <!-- selector -->
+      <div class="reveal flex flex-col gap-2" id="product-list"></div>
+
+      <!-- preview -->
+      <div class="reveal-scale relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur">
+        <div class="grid gap-0 md:grid-cols-2">
+          <div class="relative aspect-[4/3] overflow-hidden md:aspect-auto" id="product-img-wrap">
+            <img id="product-img" src="images/passenger.png" alt="Passenger Elevators" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent"></div>
+            <div class="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-brand-navy/70 px-3 py-1 text-xs font-semibold text-gold backdrop-blur"><i data-lucide="move-vertical" class="h-3.5 w-3.5"></i><span id="product-tagline">Smooth, silent, everyday mobility</span></div>
+          </div>
+          <div class="flex flex-col justify-center p-7 md:p-9">
+            <span id="product-index" class="font-mono text-sm font-bold text-gold">01 / 05</span>
+            <h3 id="product-name" class="mt-2 text-2xl font-bold text-white sm:text-3xl">Passenger Elevators</h3>
+            <p id="product-desc" class="mt-3 text-sm leading-relaxed text-white/70">High-performance passenger elevators engineered for offices, hotels and residential towers — combining whisper-quiet operation with dependable, energy-efficient drives.</p>
+            <ul id="product-features" class="mt-6 space-y-2.5"></ul>
+            <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-brand-navy transition hover:bg-gold-dark">Request a Quote <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="relative overflow-hidden bg-white py-24 md:py-32">
+  <div class="bg-blueprint-blue absolute inset-0 opacity-50"></div>
+  <div class="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-gold/5 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <div class="reveal max-w-2xl">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>What We Do</span>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">End-to-end vertical <span class="text-brand">transportation solutions</span></h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-500 sm:text-lg">Six core services covering the entire lifecycle of your elevator — from first sketch to lifelong maintenance and modernization.</p>
+      </div>
+    </div>
+
+    <div id="services-grid" class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-24 md:py-32">
+  <div class="bg-blueprint-blue absolute inset-0 opacity-40"></div>
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+      <div class="reveal max-w-2xl">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Our Track Record</span>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">A growing footprint across <span class="text-brand">Addis Ababa</span></h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-500 sm:text-lg">From hotels and business-class lounges to residential towers and car lifts — projects delivered and underway across the capital.</p>
+      </div>
+      <div class="reveal flex flex-wrap gap-3">
+        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="briefcase" class="h-5 w-5"></i></div><div><div class="text-xl font-extrabold leading-none text-slate-900">8</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">Landmark projects</div></div></div>
+        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="check-circle-2" class="h-5 w-5"></i></div><div><div class="text-xl font-extrabold leading-none text-slate-900">5</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">Completed</div></div></div>
+        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="loader-2" class="h-5 w-5"></i></div><div><div class="text-xl font-extrabold leading-none text-slate-900">3</div><div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-slate-500">On installation</div></div></div>
+      </div>
+    </div>
+
+    <!-- filter -->
+    <div class="reveal mt-12">
+      <div class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm" id="project-filter">
+        <button data-filter="All" class="proj-filter-btn relative rounded-full px-5 py-2 text-sm font-semibold text-white">All</button>
+        <button data-filter="Completed" class="proj-filter-btn relative rounded-full px-5 py-2 text-sm font-semibold text-slate-500">Completed</button>
+        <button data-filter="On Installation" class="proj-filter-btn relative rounded-full px-5 py-2 text-sm font-semibold text-slate-500">On Installation</button>
+      </div>
+    </div>
+
+    <div id="projects-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+    <!-- table -->
+    <div class="reveal mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead><tr class="border-b border-slate-200 bg-brand-navy text-white"><th class="px-5 py-4 font-semibold">Project</th><th class="px-5 py-4 font-semibold">Location</th><th class="px-5 py-4 font-semibold">Building Use</th><th class="px-5 py-4 font-semibold">Status</th></tr></thead>
+          <tbody id="projects-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team" class="relative overflow-hidden bg-white py-24 md:py-32">
+  <div class="bg-blueprint-blue absolute inset-0 opacity-40"></div>
+  <div class="absolute -left-40 bottom-20 h-96 w-96 rounded-full bg-brand/5 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Our Structure<span class="h-px w-6 bg-gold/70"></span></span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">Leadership backed by a <span class="text-brand">disciplined organization</span></h2>
+      <p class="mt-5 text-base leading-relaxed text-slate-500 sm:text-lg">Founders with hands-on elevator expertise and a segmented engineering department delivering quality across every project.</p>
+    </div>
+
+    <div id="team-grid" class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+    <div class="mt-20 grid gap-6 lg:grid-cols-2">
+      <div class="reveal h-full rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-8 md:p-10">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="network" class="h-6 w-6"></i></div>
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Organizational Readiness</span>
+        </div>
+        <h3 class="mt-5 text-2xl font-bold text-slate-900">A robust, segmented structure</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-500">Operating across finance, HR, logistics, marketing and a highly segmented engineering department spanning production, installation and maintenance.</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Finance</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">HR &amp; Admin</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Logistics</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Marketing</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Engineering — Production</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Engineering — Installation</span>
+          <span class="rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-medium text-brand-dark">Engineering — Maintenance</span>
+        </div>
+      </div>
+
+      <div class="reveal relative h-full overflow-hidden rounded-3xl bg-brand-navy p-8 text-white md:p-10">
+        <div class="bg-blueprint absolute inset-0 opacity-40"></div>
+        <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/10 blur-2xl"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold"><i data-lucide="map-pin" class="h-6 w-6"></i></div>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Localized Maintenance Footprint</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-bold">5 maintenance teams across Addis Ababa</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">Five dedicated maintenance &amp; preservation teams of 4–5 people each, distributed across Addis Ababa sub-cities to minimize emergency response times.</p>
+          <div class="mt-6 space-y-2.5">
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur"><span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gold font-mono text-xs font-bold text-brand-navy">1</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold text-white">District North Addis</div><div class="flex items-center gap-1.5 text-xs text-white/60"><i data-lucide="map-pin" class="h-3 w-3"></i>Gullele &amp; Yeka</div></div><i data-lucide="users" class="h-4 w-4 text-white/40"></i></div>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur"><span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gold font-mono text-xs font-bold text-brand-navy">2</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold text-white">District West Addis</div><div class="flex items-center gap-1.5 text-xs text-white/60"><i data-lucide="map-pin" class="h-3 w-3"></i>Kolfe Keraniyo &amp; Nifas Silk Lafto</div></div><i data-lucide="users" class="h-4 w-4 text-white/40"></i></div>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur"><span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gold font-mono text-xs font-bold text-brand-navy">3</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold text-white">District East Addis</div><div class="flex items-center gap-1.5 text-xs text-white/60"><i data-lucide="map-pin" class="h-3 w-3"></i>Bole &amp; Akaki Kaliti</div></div><i data-lucide="users" class="h-4 w-4 text-white/40"></i></div>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur"><span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gold font-mono text-xs font-bold text-brand-navy">4</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold text-white">District Core-1 Addis</div><div class="flex items-center gap-1.5 text-xs text-white/60"><i data-lucide="map-pin" class="h-3 w-3"></i>Arada &amp; Addis Ketema</div></div><i data-lucide="users" class="h-4 w-4 text-white/40"></i></div>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur"><span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gold font-mono text-xs font-bold text-brand-navy">5</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold text-white">District Core-2 Addis</div><div class="flex items-center gap-1.5 text-xs text-white/60"><i data-lucide="map-pin" class="h-3 w-3"></i>Kirkos &amp; Lideta</div></div><i data-lucide="users" class="h-4 w-4 text-white/40"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section id="credentials" class="relative overflow-hidden bg-gradient-to-b from-brand-navy to-[rgb(18_10_40)] py-24 text-white md:py-32">
+  <div class="bg-blueprint absolute inset-0 opacity-40"></div>
+  <div class="absolute right-1/4 top-10 h-72 w-72 rounded-full bg-brand/20 blur-3xl"></div>
+  <div class="absolute left-1/4 bottom-10 h-72 w-72 rounded-full bg-gold/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Trust &amp; Credentials<span class="h-px w-6 bg-gold/70"></span></span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Internationally authorized, <span class="text-gradient-gold">independently certified</span></h2>
+      <p class="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">Exclusive international authorizations and ISO / CE-certified manufacturing partners — the foundation of every B2B contract we deliver.</p>
+    </div>
+
+    <div class="mt-16">
+      <div class="reveal flex items-center gap-3"><i data-lucide="globe" class="h-5 w-5 text-gold"></i><span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Exclusive International Authorizations</span></div>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <div class="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:bg-white/10">
+          <div class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/5 transition group-hover:bg-gold/15"></div>
+          <div class="relative"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold"><i data-lucide="shield-check" class="h-6 w-6"></i></div><h3 class="mt-5 text-base font-bold leading-snug text-white">Fmoarte Electromechanical (Suzhou) Co., Ltd</h3><p class="mt-3 text-sm leading-relaxed text-white/65">Certified authorized importer and partner in Ethiopia for the sales of mechanical equipment.</p></div>
+        </div>
+        <div class="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:bg-white/10">
+          <div class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/5 transition group-hover:bg-gold/15"></div>
+          <div class="relative"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold"><i data-lucide="shield-check" class="h-6 w-6"></i></div><h3 class="mt-5 text-base font-bold leading-snug text-white">Suzhou Esnow Elevator Equipment Co., Ltd</h3><p class="mt-3 text-sm leading-relaxed text-white/65">Exclusive agent in Ethiopia for "ESNOW ELEVATOR" series products — consultation, sales, promotion and after-sales service.</p></div>
+        </div>
+        <div class="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:bg-white/10">
+          <div class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/5 transition group-hover:bg-gold/15"></div>
+          <div class="relative"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold"><i data-lucide="shield-check" class="h-6 w-6"></i></div><h3 class="mt-5 text-base font-bold leading-snug text-white">Suzhou FUJI Precision Elevator Co., Ltd</h3><p class="mt-3 text-sm leading-relaxed text-white/65">Authorized partner for the Ethiopia area to sell elevators, escalators and moving walks.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <div class="reveal flex items-center gap-3"><i data-lucide="award" class="h-5 w-5 text-gold"></i><span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Quality Assurance &amp; Registrations</span></div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" id="certs-grid"></div>
+    </div>
+
+    <div class="reveal mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-center backdrop-blur">
+      <span class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Compliant with</span>
+      <span class="font-mono text-sm font-medium text-white/80">2014/33/EU</span>
+      <span class="font-mono text-sm font-medium text-white/80">EN 81-20:2020</span>
+      <span class="font-mono text-sm font-medium text-white/80">EN 81-50:2020</span>
+      <span class="hidden h-4 w-px bg-white/15 sm:block"></span>
+      <span class="text-sm text-white/60">European Lift Directives</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="relative overflow-hidden bg-white py-24 md:py-32">
+  <div class="bg-blueprint-blue absolute inset-0 opacity-40"></div>
+  <div class="absolute right-0 top-20 h-80 w-80 rounded-full bg-gold/5 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark"><span class="h-px w-6 bg-gold/70"></span>Client Testimonials<span class="h-px w-6 bg-gold/70"></span></span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">Trusted by Ethiopia's <span class="text-brand">leading enterprises</span></h2>
+      <p class="mt-5 text-base leading-relaxed text-slate-500 sm:text-lg">Recommendations from formal letters of reference — proof of the diligence and expertise we bring to every commissioning.</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2">
+      <figure class="reveal group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 md:p-10">
+        <i data-lucide="quote" class="absolute -right-2 -top-2 h-24 w-24 text-brand/5"></i>
+        <div class="relative">
+          <div class="flex gap-1"><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i></div>
+          <blockquote class="mt-5 text-lg font-medium leading-relaxed text-slate-800">"Maxelevate handled the complex logistics, precision mechanical and electrical setup, and safety-standard execution of our operational car lift system with true diligence. A dependable engineering partner."</blockquote>
+          <figcaption class="mt-7 flex items-center gap-4 border-t border-slate-200 pt-5"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="building-2" class="h-6 w-6"></i></div><div><div class="font-bold text-slate-900">Ashito Engineering PLC</div><div class="text-xs font-medium uppercase tracking-wide text-gold-dark">Operational Car Lift System</div></div></figcaption>
+        </div>
+      </figure>
+      <figure class="reveal group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 md:p-10">
+        <i data-lucide="quote" class="absolute -right-2 -top-2 h-24 w-24 text-brand/5"></i>
+        <div class="relative">
+          <div class="flex gap-1"><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i><i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i></div>
+          <blockquote class="mt-5 text-lg font-medium leading-relaxed text-slate-800">"We commend Maxelevate's technical expertise and organized staff through every stage — procurement, importation and final commissioning of our passenger lift system. Highly recommended."</blockquote>
+          <figcaption class="mt-7 flex items-center gap-4 border-t border-slate-200 pt-5"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="building-2" class="h-6 w-6"></i></div><div><div class="font-bold text-slate-900">Joy Leather Garment Manufacturer PLC</div><div class="text-xs font-medium uppercase tracking-wide text-gold-dark">Passenger Lift System</div></div></figcaption>
+        </div>
+      </figure>
+    </div>
+
+    <div class="reveal mt-16">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Strategic network &amp; partnerships</p>
+        <div class="relative mt-5 overflow-hidden">
+          <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-slate-50/80 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-slate-50/80 to-transparent"></div>
+          <div class="flex w-max animate-marquee items-center gap-10">
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>Fuji Eminente</span>
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>Formate Electromechanical</span>
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>MU Trade Industrial Corporation</span>
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>Fuji Eminente</span>
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>Formate Electromechanical</span>
+            <span class="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-brand/40"><span class="h-2 w-2 rounded-full bg-gold/60"></span>MU Trade Industrial Corporation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="relative overflow-hidden bg-brand-navy py-24 text-white md:py-32">
+  <div class="bg-blueprint absolute inset-0 opacity-40"></div>
+  <div class="absolute -left-32 top-20 h-96 w-96 rounded-full bg-brand/20 blur-3xl"></div>
+  <div class="absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 xl:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"><span class="h-px w-6 bg-gold/70"></span>Get in Touch<span class="h-px w-6 bg-gold/70"></span></span>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Let's move your <span class="text-gradient-gold">next project up</span></h2>
+        <p class="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">Reach out to our engineering team about your building, your timeline and your traffic needs — we'll design the right vertical transportation solution for you.</p>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal group h-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:border-gold/40 hover:bg-white/10">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold transition group-hover:bg-gold group-hover:text-brand-navy"><i data-lucide="phone" class="h-5 w-5"></i></div>
+        <div class="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Call us</div>
+        <div class="mt-1.5 space-y-0.5"><a href="tel:+251920772824" class="block text-sm font-medium text-white transition hover:text-gold">+251 920 772 824</a><a href="tel:+251988430001" class="block text-sm font-medium text-white transition hover:text-gold">+251 988 430 001</a></div>
+      </div>
+      <div class="reveal group h-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:border-gold/40 hover:bg-white/10">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold transition group-hover:bg-gold group-hover:text-brand-navy"><i data-lucide="mail" class="h-5 w-5"></i></div>
+        <div class="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Email us</div>
+        <div class="mt-1.5 space-y-0.5"><a href="mailto:maxelevate7@gmail.com" class="block text-sm font-medium text-white transition hover:text-gold">maxelevate7@gmail.com</a></div>
+      </div>
+      <div class="reveal group h-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:border-gold/40 hover:bg-white/10">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold transition group-hover:bg-gold group-hover:text-brand-navy"><i data-lucide="map-pin" class="h-5 w-5"></i></div>
+        <div class="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Visit us</div>
+        <div class="mt-1.5 space-y-0.5"><span class="block text-sm font-medium text-white">Bole Biras, Addis Ababa, Ethiopia</span></div>
+      </div>
+      <div class="reveal group h-full rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition hover:border-gold/40 hover:bg-white/10">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold transition group-hover:bg-gold group-hover:text-brand-navy"><i data-lucide="clock" class="h-5 w-5"></i></div>
+        <div class="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Service hours</div>
+        <div class="mt-1.5 space-y-0.5"><span class="block text-sm font-medium text-white">Mon–Sat: 8:30–18:30</span><span class="block text-sm font-medium text-white">24/7 emergency support</span></div>
+      </div>
+    </div>
+
+    <div class="reveal mx-auto mt-6 flex max-w-md items-center justify-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+      <div class="relative h-14 w-14 overflow-hidden rounded-xl bg-white p-1.5"><img src="logo.png" alt="Maxelevate logo" class="h-full w-full object-contain p-1" /></div>
+      <div class="text-left"><div class="font-bold text-white">Maxelevate Electromechanical Engineering PLC</div><div class="text-xs text-white/55" dir="rtl">ማክስኢሊቬት ኤሌክትሮ ሜካኒካል ኢንጅነሪንግ ኃ/የተ/የግ/ማ</div></div>
+    </div>
+
+    <div class="reveal mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-gold/30 bg-gradient-to-r from-brand to-brand-dark p-8 text-center md:flex-row md:text-left">
+      <div><h3 class="text-2xl font-bold text-white">Need an urgent lift audit or emergency service?</h3><p class="mt-2 text-white/75">Our distributed maintenance teams are on standby across Addis Ababa, 24/7.</p></div>
+      <a href="tel:+251920772824" class="shine inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-brand-navy transition hover:bg-gold-dark"><i data-lucide="phone" class="h-4 w-4"></i> Call +251 920 772 824 <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative mt-auto overflow-hidden border-t border-white/10 bg-[rgb(16_14_40)] text-white">
+  <div class="bg-blueprint absolute inset-0 opacity-30"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 xl:px-8">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="relative h-14 w-14 overflow-hidden rounded-xl bg-white p-2"><img src="logo.png" alt="Maxelevate logo" class="h-full w-full object-contain p-1" /></div>
+          <div><div class="text-lg font-extrabold tracking-tight">MAX<span class="text-gold">ELEVATE</span></div><div class="text-[10px] font-medium uppercase tracking-[0.16em] text-white/55">Electromechanical Engineering PLC</div></div>
+        </div>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/60">Engineering Vertical Transportation to New Heights. Specialized in lift installation, import and end-to-end vertical transportation services across Ethiopia and East Africa.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition hover:border-gold/40 hover:bg-gold hover:text-brand-navy"><svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition hover:border-gold/40 hover:bg-gold hover:text-brand-navy"><svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Navigate</h4>
+        <ul class="mt-5 space-y-2.5">
+          <li><a href="#about" class="text-sm text-white/65 transition hover:text-gold">About</a></li>
+          <li><a href="#products" class="text-sm text-white/65 transition hover:text-gold">Products</a></li>
+          <li><a href="#services" class="text-sm text-white/65 transition hover:text-gold">Services</a></li>
+          <li><a href="#projects" class="text-sm text-white/65 transition hover:text-gold">Projects</a></li>
+          <li><a href="#team" class="text-sm text-white/65 transition hover:text-gold">Team</a></li>
+          <li><a href="#credentials" class="text-sm text-white/65 transition hover:text-gold">Credentials</a></li>
+          <li><a href="#contact" class="text-sm text-white/65 transition hover:text-gold">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Contact</h4>
+        <ul class="mt-5 space-y-3.5 text-sm">
+          <li><a href="tel:+251920772824" class="flex items-start gap-3 text-white/65 transition hover:text-gold"><i data-lucide="phone" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold/80"></i><span>+251 920 772 824<br/>+251 988 430 001</span></a></li>
+          <li><a href="mailto:maxelevate7@gmail.com" class="flex items-start gap-3 text-white/65 transition hover:text-gold"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold/80"></i>maxelevate7@gmail.com</a></li>
+          <li class="flex items-start gap-3 text-white/65"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold/80"></i>Bole Biras, Addis Ababa, Ethiopia</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Certifications</h4>
+        <div class="mt-5 grid grid-cols-2 gap-2">
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-center"><div class="text-xs font-bold text-white">ISO 9001:2015</div><div class="mt-0.5 text-[10px] leading-tight text-white/50">Quality Management System</div></div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-center"><div class="text-xs font-bold text-white">ISO 45001:2018</div><div class="mt-0.5 text-[10px] leading-tight text-white/50">Occupational Health &amp; Safety</div></div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-center"><div class="text-xs font-bold text-white">ISO 14001:2015</div><div class="mt-0.5 text-[10px] leading-tight text-white/50">Environmental Management</div></div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-center"><div class="text-xs font-bold text-white">CE Marking</div><div class="mt-0.5 text-[10px] leading-tight text-white/50">EU Type-Examination Certificate</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+      <p class="text-center text-xs text-white/45 sm:text-left">&copy; <span id="year"></span> Maxelevate Electromechanical Engineering PLC. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-xs text-white/45">
+        <span dir="rtl">ማክስኢሊቬት ኤሌክትሮ ሜካኒካል ኢንጅነሪንግ ኃ/የተ/የግ/ማ</span>
+        <a href="#hero" class="group inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-white/65 transition hover:border-gold/40 hover:text-gold">Back to top <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DATA + SCRIPT ============ -->
+<script>
+/* ---------- Data ---------- */
+const floors = [
+  { id:'hero', label:'Lobby', short:'G' },
+  { id:'about', label:'About', short:'01' },
+  { id:'products', label:'Products', short:'02' },
+  { id:'services', label:'Services', short:'03' },
+  { id:'projects', label:'Projects', short:'04' },
+  { id:'team', label:'Team', short:'05' },
+  { id:'credentials', label:'Credentials', short:'06' },
+  { id:'testimonials', label:'Clients', short:'07' },
+  { id:'contact', label:'Contact', short:'08' },
+];
+
+const values = [
+  { title:'Reliability', desc:'Built on hands-on expertise in lifting systems that perform day in, day out.', icon:'shield-check' },
+  { title:'Safety', desc:'Adherence to the highest safety standards across every operation we undertake.', icon:'users' },
+  { title:'Customer Satisfaction', desc:'Long-term partnerships built on trust and exceptional, responsive service.', icon:'heart-handshake' },
+  { title:'Innovation', desc:'Embracing smart technologies and modern engineering solutions.', icon:'lightbulb' },
+  { title:'Sustainability', desc:'Green energy integration and eco-conscious engineering practices.', icon:'leaf' },
+  { title:'Community Engagement', desc:"Contributing to Ethiopia's development and local workforce growth.", icon:'hand-heart' },
+];
+
+const products = [
+  { slug:'passenger', name:'Passenger Elevators', tagline:'Smooth, silent, everyday mobility', desc:'High-performance passenger elevators engineered for offices, hotels and residential towers — combining whisper-quiet operation with dependable, energy-efficient drives.', image:'images/passenger.png', features:['VVVF drive control','LED cabin lighting','Destination dispatch ready'] },
+  { slug:'panoramic', name:'Panoramic Elevators', tagline:'Architecture in motion', desc:'Glass-clad panoramic elevators that turn vertical travel into a visual experience — ideal for malls, hotels and signature building facades.', image:'images/panoramic.png', features:['Toughened glass cabin','Exterior mounting','Panoramic LED ambience'] },
+  { slug:'home', name:'Home Lifts', tagline:'Comfort, refined for residences', desc:'Compact, elegant home lifts designed for villas and private residences — quiet, space-saving and tailored to your interior architecture.', image:'images/home.png', features:['Compact shaft footprint','Quiet operation','Bespoke finishes'] },
+  { slug:'hospital', name:'Hospital Elevators', tagline:'Built for critical care flow', desc:'Spacious, medical-grade hospital elevators built for stretchers and beds — smooth, hygienic and reliable for 24/7 healthcare environments.', image:'images/hospital.png', features:['Stretcher capacity','Hygienic surfaces','Priority emergency control'] },
+  { slug:'car', name:'Car Lifts', tagline:'Heavy-duty vertical parking', desc:'Robust hydraulic car lifts for showrooms, service centers and structured parking — engineered for safe, repeated vehicle transport between levels.', image:'images/car.png', features:['Heavy hydraulic capacity','Anti-slip platform','Industrial-grade build'] },
+];
+
+const services = [
+  { title:'Design', desc:'Bespoke design and precision manufacturing of high-performance elevators and escalators tailored to modern architectural needs.', icon:'drafting-compass' },
+  { title:'Component Supply & Spare Parts', desc:'A robust inventory of international safety-standard components to ensure zero downtime for every system we maintain.', icon:'package-search' },
+  { title:'Turnkey Installation & Commissioning', desc:'Managing the entire lifecycle — secure transport & logistics, expert assembly by certified technicians, and rigorous handover testing and certification.', icon:'wrench' },
+  { title:'Consultation & Technical Assistance', desc:'Traffic analysis, energy-efficiency guidance, and building load calculations for complex engineering challenges.', icon:'clipboard-check' },
+  { title:'Preventive After-Sales Maintenance', desc:'A preventive-oriented safety audit, regular lubrication and calibration, backed by 24/7 emergency support.', icon:'settings-2' },
+  { title:'Modernization & Alteration', desc:'Upgrading aging systems with modern control systems, energy-efficient motors, and refreshed interior designs.', icon:'arrow-up-circle' },
+];
+
+const projects = [
+  { name:'Joy Hotel', location:'Bole Medhanialem', use:'Hotel / Apartment', status:'Completed' },
+  { name:'Adane Apartment', location:'Gerji', use:'Residential', status:'Completed' },
+  { name:'Ashito Engineering', location:'22', use:'Car Lift', status:'Completed' },
+  { name:'Ethiopian Airlines', location:'Bole Airport', use:'Business Class', status:'On Installation' },
+  { name:'AI University', location:'Around ICT Park (Goro)', use:'Residential', status:'On Installation' },
+  { name:'Addis Capital & Leatz Financing', location:'Piyassa', use:'Residential', status:'Completed' },
+  { name:'High Court', location:'4 Kilo', use:'Residential', status:'Completed' },
+  { name:'Amurlha Bediru', location:'Meskel Flower', use:'Mixed Use', status:'On Installation' },
+];
+
+const team = [
+  { name:'Amanuel Desta', role:'Founder & CEO', bio:'Mechanical Engineer with an MBA. Brings unique expertise from 5 years at the National Insurance Company of Ethiopia specializing in engineering surveys, risk assessment and technical auditing, combined with hands-on elevator technician training.', initials:'AD' },
+  { name:'Abreham Nebiyu', role:'Founder & CTD', bio:'Mechanical Engineer with an MBA. Seasoned elevator technician with 5 years of dedicated field experience in lift systems, electromechanical troubleshooting and installation protocols.', initials:'AN' },
+  { name:'Mulubrhan Mebratu', role:'Founder & Marketing Manager', bio:"Mechanical Engineer with an MBA, steering market development and strategic client relationships across Ethiopia's electromechanical sector.", initials:'MM' },
+  { name:'Yilkal Melaku', role:'Engineering Supervisor', bio:'Mechanical Engineer overseeing production, installation and maintenance execution on site to assure quality and safety on every project.', initials:'YM' },
+];
+
+const certs = [
+  { code:'ISO 9001:2015', name:'Quality Management System', desc:'Independently assessed quality management across our manufacturing partners.', icon:'badge-check' },
+  { code:'ISO 45001:2018', name:'Occupational Health & Safety', desc:'Rigorous occupational health and safety management standards.', icon:'hard-hat' },
+  { code:'ISO 14001:2015', name:'Environmental Management', desc:'Environmental management systems for sustainable operations.', icon:'leaf' },
+  { code:'CE Marking', name:'EU Type-Examination Certificate', desc:'Compliant with European Lift Directives 2014/33/EU, EN 81-20:2020 and EN 81-50:2020 for Traction Drive Passenger Lifts.', icon:'file-check-2' },
+];
+
+/* ---------- Inject dynamic content ---------- */
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Values
+document.getElementById('values-grid').innerHTML = values.map(v => `
+  <div class="reveal group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10">
+    <div class="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full bg-gold/5 transition group-hover:bg-gold/10"></div>
+    <div class="relative">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white"><i data-lucide="${v.icon}" class="h-6 w-6"></i></div>
+      <h4 class="mt-5 text-lg font-bold text-slate-900">${v.title}</h4>
+      <p class="mt-2 text-sm leading-relaxed text-slate-500">${v.desc}</p>
+    </div>
+  </div>`).join('');
+
+// Products list
+let activeProduct = 0;
+function renderProductList(){
+  document.getElementById('product-list').innerHTML = products.map((p,i) => `
+    <button type="button" data-pi="${i}" class="prod-btn group relative flex items-center gap-4 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 ${i===activeProduct?'border-gold/50 bg-white/10 backdrop-blur':'border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10'}">
+      ${i===activeProduct?'<span class="prod-active absolute left-0 top-0 h-full w-1 bg-gold"></span>':''}
+      <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold transition ${i===activeProduct?'bg-gold text-brand-navy':'bg-white/10 text-white/60'}">${String(i+1).padStart(2,'0')}</span>
+      <span class="min-w-0 flex-1"><span class="block font-semibold text-white">${p.name}</span><span class="block truncate text-xs text-white/55">${p.tagline}</span></span>
+      <i data-lucide="arrow-right" class="h-4 w-4 flex-shrink-0 transition-all ${i===activeProduct?'translate-x-0 text-gold opacity-100':'-translate-x-2 text-white/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'}"></i>
+    </button>`).join('');
+}
+function renderProductPreview(){
+  const p = products[activeProduct];
+  document.getElementById('product-img').src = p.image;
+  document.getElementById('product-img').alt = p.name;
+  document.getElementById('product-tagline').textContent = p.tagline;
+  document.getElementById('product-index').textContent = `${String(activeProduct+1).padStart(2,'0')} / ${String(products.length).padStart(2,'0')}`;
+  document.getElementById('product-name').textContent = p.name;
+  document.getElementById('product-desc').textContent = p.desc;
+  document.getElementById('product-features').innerHTML = p.features.map(f => `
+    <li class="flex items-center gap-2.5 text-sm text-white/85">
+      <span class="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold"><i data-lucide="check" class="h-3 w-3"></i></span>${f}
+    </li>`).join('');
+  lucide.createIcons();
+}
+renderProductList();
+renderProductPreview();
+document.getElementById('product-list').addEventListener('click', e => {
+  const btn = e.target.closest('.prod-btn');
+  if(!btn) return;
+  activeProduct = parseInt(btn.dataset.pi, 10);
+  renderProductList();
+  renderProductPreview();
+});
+
+// Services
+document.getElementById('services-grid').innerHTML = services.map((s,i) => `
+  <div class="reveal group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-2xl hover:shadow-brand/10">
+    <div class="absolute inset-0 -z-0 bg-gradient-to-br from-brand/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+    <div class="relative flex items-start justify-between">
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg shadow-brand/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"><i data-lucide="${s.icon}" class="h-7 w-7"></i></div>
+      <span class="font-mono text-5xl font-extrabold leading-none text-brand/10 transition-colors duration-300 group-hover:text-gold/30">${String(i+1).padStart(2,'0')}</span>
+    </div>
+    <h3 class="relative mt-6 text-lg font-bold text-slate-900">${s.title}</h3>
+    <p class="relative mt-2.5 text-sm leading-relaxed text-slate-500">${s.desc}</p>
+    <div class="relative mt-6 flex items-center gap-2 text-sm font-semibold text-brand opacity-0 transition-all duration-300 group-hover:opacity-100"><span class="h-px w-8 bg-gold"></span>Learn more</div>
+    <div class="absolute bottom-0 right-0 h-16 w-16 translate-x-8 translate-y-8 rounded-tl-3xl bg-gold/10 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0"></div>
+  </div>`).join('');
+
+// Projects grid
+function statusBadge(status){
+  const done = status === 'Completed';
+  return `<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${done?'bg-emerald-50 text-emerald-700':'bg-gold/15 text-gold-dark'}">
+    <i data-lucide="${done?'check-circle-2':'loader-2'}" class="h-3.5 w-3.5 ${done?'':'animate-spin'}"></i>${status}</span>`;
+}
+function renderProjects(filter='All'){
+  const list = filter==='All' ? projects : projects.filter(p => p.status===filter);
+  document.getElementById('projects-grid').innerHTML = list.map(p => `
+    <div class="proj-card group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
+      <div class="absolute left-0 top-0 h-1 w-full ${p.status==='Completed'?'bg-gradient-to-r from-emerald-500 to-emerald-400':'bg-gradient-to-r from-gold to-gold-dark'}"></div>
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand"><i data-lucide="building-2" class="h-5 w-5"></i></div>
+        ${statusBadge(p.status)}
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-slate-900">${p.name}</h3>
+      <div class="mt-3 space-y-1.5 text-sm">
+        <div class="flex items-center gap-2 text-slate-500"><i data-lucide="map-pin" class="h-4 w-4 text-gold-dark"></i>${p.location}</div>
+        <div class="flex items-center gap-2 text-slate-500"><i data-lucide="briefcase" class="h-4 w-4 text-gold-dark"></i>${p.use}</div>
+      </div>
+    </div>`).join('');
+  lucide.createIcons();
+}
+renderProjects();
+document.getElementById('project-filter').addEventListener('click', e => {
+  const btn = e.target.closest('.proj-filter-btn');
+  if(!btn) return;
+  document.querySelectorAll('.proj-filter-btn').forEach(b => {
+    b.classList.remove('text-white'); b.classList.add('text-slate-500');
+  });
+  btn.classList.add('text-white'); btn.classList.remove('text-slate-500');
+  renderProjects(btn.dataset.filter);
+});
+
+// Projects table
+document.getElementById('projects-table').innerHTML = projects.map((p,i) => `
+  <tr class="border-b border-slate-200/60 transition hover:bg-brand/5 ${i%2===1?'bg-slate-50/40':''}">
+    <td class="px-5 py-3.5 font-semibold text-slate-900">${p.name}</td>
+    <td class="px-5 py-3.5 text-slate-500">${p.location}</td>
+    <td class="px-5 py-3.5 text-slate-500">${p.use}</td>
+    <td class="px-5 py-3.5">${statusBadge(p.status)}</td>
+  </tr>`).join('');
+
+// Team
+document.getElementById('team-grid').innerHTML = team.map(m => `
+  <div class="reveal group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10">
+    <div class="relative mx-auto h-24 w-24">
+      <div class="absolute inset-0 rounded-full bg-gradient-to-br from-brand to-brand-dark"></div>
+      <div class="absolute inset-[3px] flex items-center justify-center rounded-full bg-white"><span class="bg-gradient-to-br from-brand to-brand-dark bg-clip-text font-mono text-2xl font-extrabold text-transparent">${m.initials}</span></div>
+    </div>
+    <h3 class="mt-5 text-lg font-bold text-slate-900">${m.name}</h3>
+    <p class="mt-1 text-sm font-semibold text-gold-dark">${m.role}</p>
+    <p class="mt-3 text-xs leading-relaxed text-slate-500">${m.bio}</p>
+  </div>`).join('');
+
+// Certs
+document.getElementById('certs-grid').innerHTML = certs.map(c => `
+  <div class="reveal group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-6 text-center backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-gold/50 hover:shadow-xl hover:shadow-gold/10">
+    <div class="relative mx-auto flex h-20 w-20 items-center justify-center">
+      <div class="animate-spin-slow absolute inset-0 rounded-full border-2 border-dashed border-gold/30"></div>
+      <div class="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold-dark text-brand-navy shadow-lg"><i data-lucide="${c.icon}" class="h-7 w-7"></i></div>
+    </div>
+    <div class="mt-4 text-lg font-extrabold text-white">${c.code}</div>
+    <div class="mt-1 text-xs font-semibold uppercase tracking-wide text-gold">${c.name}</div>
+    <p class="mt-3 text-xs leading-relaxed text-white/60">${c.desc}</p>
+  </div>`).join('');
+
+// Floor markers
+const ordered = [...floors].reverse();
+document.getElementById('floor-markers').innerHTML = ordered.map((f,i) => {
+  const top = ordered.length>1 ? (i/(ordered.length-1))*100 : 0;
+  return `<a href="#${f.id}" class="floor-mark group absolute -right-1 z-20 -translate-y-1/2" style="top:${top}%" title="${f.label}">
+    <span data-floor="${f.id}" class="floor-dot block h-2 w-2 rounded-full border border-brand/40 bg-white transition-all duration-300"></span>
+    <span data-floorlabel="${f.id}" class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide opacity-0 transition-all duration-300 bg-white text-brand shadow">${f.short} · ${f.label}</span>
+  </a>`;
+}).join('');
+
+/* ---------- Interactivity ---------- */
+lucide.createIcons();
+
+// Mobile menu
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+menuToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.style.maxHeight = menuOpen ? '600px' : '0';
+  menuToggle.innerHTML = menuOpen
+    ? '<i data-lucide="x" class="h-5 w-5"></i>'
+    : '<i data-lucide="menu" class="h-5 w-5"></i>';
+  lucide.createIcons();
+});
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+  menuOpen = false; mobileMenu.style.maxHeight = '0';
+  menuToggle.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
+  lucide.createIcons();
+}));
+
+// Header scrolled state + active nav
+const header = document.getElementById('header');
+const topStrip = document.getElementById('top-strip');
+const logoBox = document.getElementById('logo-box');
+const brandName = document.getElementById('brand-name');
+const brandSub = document.getElementById('brand-sub');
+const quoteBtn = document.getElementById('quote-btn');
+const navLinks = document.querySelectorAll('.nav-link');
+const navUnderline = document.getElementById('nav-active-underline');
+
+function setHeaderScrolled(scrolled){
+  if(scrolled){
+    header.classList.add('bg-white/90','backdrop-blur-xl','shadow-[0_8px_30px_rgba(10,30,70,0.08)]','border-b','border-slate-200/60');
+    topStrip.classList.add('max-h-0','opacity-0','overflow-hidden','border-transparent');
+    logoBox.classList.remove('bg-white/10','ring-white/20','backdrop-blur'); logoBox.classList.add('bg-white','ring-brand/10','shadow-sm');
+    brandName.classList.remove('text-white'); brandName.classList.add('text-brand-navy');
+    brandSub.classList.remove('text-white/65'); brandSub.classList.add('text-slate-500');
+    quoteBtn.classList.remove('bg-gold','text-brand-navy','hover:bg-gold-dark'); quoteBtn.classList.add('bg-brand','text-white','hover:bg-brand-dark','shadow-lg','shadow-brand/20');
+  } else {
+    header.classList.remove('bg-white/90','backdrop-blur-xl','shadow-[0_8px_30px_rgba(10,30,70,0.08)]','border-b','border-slate-200/60');
+    topStrip.classList.remove('max-h-0','opacity-0','overflow-hidden','border-transparent');
+    logoBox.classList.add('bg-white/10','ring-white/20','backdrop-blur'); logoBox.classList.remove('bg-white','ring-brand/10','shadow-sm');
+    brandName.classList.add('text-white'); brandName.classList.remove('text-brand-navy');
+    brandSub.classList.add('text-white/65'); brandSub.classList.remove('text-slate-500');
+    quoteBtn.classList.add('bg-gold','text-brand-navy','hover:bg-gold-dark'); quoteBtn.classList.remove('bg-brand','text-white','hover:bg-brand-dark','shadow-lg','shadow-brand/20');
+  }
+}
+
+let activeSection = 'hero';
+function setActiveNav(id){
+  activeSection = id;
+  navLinks.forEach(l => {
+    const isActive = l.dataset.nav === id;
+    l.classList.toggle('text-white', !scrolled && isActive);
+    l.classList.toggle('text-brand', scrolled && isActive);
+    l.classList.toggle('text-white/75', !isActive && !scrolled);
+    l.classList.toggle('text-slate-500', !isActive && scrolled);
+  });
+  // underline
+  const activeLink = document.querySelector(`.nav-link[data-nav="${id}"]`);
+  if(activeLink && window.innerWidth >= 1024){
+    const r = activeLink.getBoundingClientRect();
+    const navR = document.getElementById('desktop-nav').getBoundingClientRect();
+    navUnderline.style.left = (r.left - navR.left + 16) + 'px';
+    navUnderline.style.width = (r.width - 32) + 'px';
+    navUnderline.style.opacity = '1';
+    navUnderline.classList.toggle('bg-gold-dark', scrolled);
+    navUnderline.classList.toggle('bg-gold', !scrolled);
+  } else {
+    navUnderline.style.opacity = '0';
+  }
+}
+
+let scrolled = false;
+function onScroll(){
+  scrolled = window.scrollY > 24;
+  setHeaderScrolled(scrolled);
+  setActiveNav(activeSection);
+
+  // scroll progress
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? window.scrollY / max : 0;
+  document.getElementById('scroll-progress').style.transform = `scaleX(${p})`;
+
+  // hero parallax
+  const heroBg = document.getElementById('hero-bg');
+  const heroContent = document.getElementById('hero-content');
+  if(heroBg){ heroBg.style.transform = `translateY(${window.scrollY*0.2}px) scale(${1 + Math.min(window.scrollY/600,0.12)})`; }
+  if(heroContent){ heroContent.style.transform = `translateY(${Math.min(window.scrollY*0.16,80)}px)`; heroContent.style.opacity = String(Math.max(1 - window.scrollY/400, 0)); }
+
+  // elevator
+  updateElevator(p, max);
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+
+// Section observer for active nav + floor
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ setActiveNav(e.target.id); updateFloor(e.target.id); } });
+}, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+floors.forEach(f => { const el = document.getElementById(f.id); if(el) sectionObserver.observe(el); });
+
+// Reveal observer
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('reveal-in'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+/* ---------- Elevator logic ---------- */
+const elevCar = document.getElementById('elev-car');
+const elevCableWrap = document.getElementById('elev-cable-wrap');
+const elevCable = document.getElementById('elev-cable');
+const elevDir = document.getElementById('elev-dir');
+const elevFloor = document.getElementById('elev-floor');
+const elevLed = document.getElementById('elev-led');
+const elevLabel = document.getElementById('elev-label');
+const shaft = document.getElementById('shaft');
+const CAR_H = 66;
+let shaftH = 0;
+let lastY = window.scrollY;
+let scrollDir = null;
+let movingTimer = null;
+
+function recalcShaft(){ shaftH = shaft.clientHeight; }
+recalcShaft();
+window.addEventListener('resize', recalcShaft);
+
+function updateFloor(id){
+  const f = floors.find(x => x.id === id) || floors[0];
+  elevFloor.textContent = f.short;
+  document.querySelectorAll('.floor-dot').forEach(d => {
+    const isActive = d.dataset.floor === id;
+    d.classList.toggle('scale-150', isActive);
+    d.classList.toggle('border-gold', isActive);
+    d.classList.toggle('bg-gold', isActive);
+    d.classList.toggle('shadow-[0_0_10px_rgba(245,179,1,0.7)]', isActive);
+    d.classList.toggle('border-brand/40', !isActive);
+    d.classList.toggle('bg-white', !isActive);
+  });
+  document.querySelectorAll('[data-floorlabel]').forEach(s => {
+    const isActive = s.dataset.floorlabel === id;
+    s.classList.toggle('opacity-100', isActive);
+    s.classList.toggle('bg-brand', isActive);
+    s.classList.toggle('text-white', isActive);
+    s.classList.toggle('bg-white', !isActive);
+    s.classList.toggle('text-brand', !isActive);
+    s.classList.toggle('shadow', !isActive);
+  });
+}
+
+function updateElevator(progress, maxScroll){
+  const maxY = Math.max(0, shaftH - CAR_H);
+  // car rises (top -> 0) as progress -> 1
+  const y = maxY * (1 - progress);
+  elevCar.style.top = y + 'px';
+  // cable opacity from speed
+  elevCableWrap.style.opacity = String(0.25 + speedFactor*0.75);
+
+  // direction + motion state
+  const diff = window.scrollY - lastY;
+  if(Math.abs(diff) > 4){
+    scrollDir = diff > 0 ? 'down' : 'up';
+    elevDir.style.transform = scrollDir === 'up' ? 'rotate(180deg)' : 'rotate(0deg)';
+    setMoving(true);
+    clearTimeout(movingTimer);
+    movingTimer = setTimeout(() => setMoving(false), 250);
+  }
+  lastY = window.scrollY;
+}
+let speedFactor = 0;
+function setMoving(moving){
+  if(moving){
+    elevLed.style.animation = 'blink-soft .6s ease-in-out infinite';
+    elevLabel.style.animation = 'blink-soft .6s ease-in-out infinite';
+  } else {
+    elevLed.style.animation = '';
+    elevLabel.style.animation = '';
+    elevLed.style.opacity = '0.8';
+    elevLabel.style.opacity = '0.8';
+  }
+}
+
+// speed factor via scroll velocity sampling
+let lastSampleY = window.scrollY, lastSampleT = performance.now();
+function sampleSpeed(){
+  const now = performance.now();
+  const dt = now - lastSampleT;
+  if(dt > 60){
+    const dy = Math.abs(window.scrollY - lastSampleY);
+    speedFactor = Math.min(dy / (dt*1.2), 1);
+    lastSampleY = window.scrollY; lastSampleT = now;
+  }
+  requestAnimationFrame(sampleSpeed);
+}
+requestAnimationFrame(sampleSpeed);
+
+// init
+onScroll();
+setActiveNav('hero');
+updateFloor('hero');
+</script>
+</body>
+</html>
